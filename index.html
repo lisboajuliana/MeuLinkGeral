@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bruma · Perfumaria Artesanal de Ambientes</title>
+  <meta name="description" content="Home sprays artesanais • Frescor e aconchego para sua casa e seu negócio • Campinas, SP" />
+
+  <!-- Google Fonts: exatamente 2 famílias conforme o design.md -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       TOKENS DE IDENTIDADE VISUAL — BRUMA (Regra 60-30-10)
+       ========================================================================== */
+    :root {
+      --bg-linen: #F7F5F0;          /* 60% Dominante — Off-white Linho */
+      --bg-card: #FFFFFF;           /* Superfície limpa para elevação sutil */
+      --sage: #4F6354;              /* 30% Secundária — Verde Sálvia */
+      --sage-soft: #E9EEEA;         /* Variação suave do Verde Sálvia para fundos de apoio */
+      --sage-border: rgba(79, 99, 84, 0.18);
+      --wood: #7A5238;              /* 10% Destaque — Marrom Amadeirado (CTAs, selos e preços) */
+      --wood-hover: #64412B;        /* Hover do botão de destaque */
+      --wood-soft: rgba(122, 82, 56, 0.10);
+      --ink: #2C2623;               /* Texto principal — Marrom Café Profundo (contraste > 13:1) */
+      --ink-muted: #5E5550;         /* Texto secundário legível */
+
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+
+      --shadow-sm: 0 2px 10px rgba(44, 38, 35, 0.04);
+      --shadow-md: 0 8px 24px rgba(44, 38, 35, 0.07);
+      --shadow-lg: 0 18px 44px rgba(44, 38, 35, 0.14);
+
+      --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-linen);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 16px 40px;
+      overflow-x: hidden;
+      /* Textura orgânica extremamente sutil de linho */
+      background-image: radial-gradient(rgba(79, 99, 84, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* ==========================================================================
+       CONTAINER PRINCIPAL (Mobile-first, max-width 580px)
+       ========================================================================== */
+    .page-shell {
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      animation: fadeUp 0.6s var(--transition) both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================================================
+       1. BARRA SUPERIOR DISCRETA
+       ========================================================================== */
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding-top: 4px;
+    }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--sage-border);
+      color: var(--sage);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(8px);
+      transition: transform var(--transition), background-color var(--transition), border-color var(--transition);
+    }
+
+    .share-btn:hover {
+      background-color: var(--bg-card);
+      border-color: var(--sage);
+      transform: translateY(-1px);
+    }
+
+    .share-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ==========================================================================
+       2. CABEÇALHO DO PERFIL
+       ========================================================================== */
+    .profile-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      padding: 4px 8px 6px;
+    }
+
+    .avatar-ring {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(145deg, rgba(79, 99, 84, 0.25), rgba(79, 99, 84, 0.06));
+      box-shadow: var(--shadow-md);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background-color: var(--sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 2px solid var(--bg-linen);
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 32px;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .brand-bio {
+      max-width: 420px;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      font-weight: 400;
+    }
+
+    /* Linha de ícones sociais minimalistas */
+    .social-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .social-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      color: var(--sage);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition), background-color var(--transition), color var(--transition), box-shadow var(--transition);
+    }
+
+    .social-icon-btn:hover {
+      background-color: var(--sage);
+      color: var(--bg-linen);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==========================================================================
+       3. CARD DE DESTAQUE EDITORIAL (Estilo jenneatsgoood)
+       ========================================================================== */
+    .featured-card {
+      background: linear-gradient(160deg, var(--sage-soft) 0%, #F2F4F0 100%);
+      border: 1px solid var(--sage-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .featured-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .featured-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .featured-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sage);
+    }
+
+    .featured-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 22px;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .featured-desc {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* Ilustração minimalista dos frascos PET 250ml e 500ml */
+    .featured-visual {
+      flex-shrink: 0;
+      width: 92px;
+      height: 108px;
+      border-radius: var(--radius-md);
+      background-color: rgba(247, 245, 240, 0.85);
+      border: 1px solid var(--sage-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    /* Preços em destaque (#7A5238) */
+    .price-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .price-pill {
+      flex: 1 1 160px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--bg-linen);
+      border: 1px solid rgba(122, 82, 56, 0.22);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 13.5px;
+    }
+
+    .price-pill .vol {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .price-pill .val {
+      color: var(--wood);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    /* Botão CTA principal (#7A5238) */
+    .cta-primary {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      background-color: var(--wood);
+      color: var(--bg-linen);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: 0 6px 16px rgba(122, 82, 56, 0.24);
+      transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
+    }
+
+    .cta-primary:hover {
+      background-color: var(--wood-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(122, 82, 56, 0.30);
+    }
+
+    .cta-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* ==========================================================================
+       4. BOTÕES PRINCIPAIS DE LINK (Cards arredondados)
+       ========================================================================== */
+    .links-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-card);
+      border: 1px solid var(--sage-border);
+      box-shadow: var(--shadow-sm);
+      text-align: left;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background-color var(--transition);
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(79, 99, 84, 0.42);
+    }
+
+    .link-card:active {
+      transform: scale(0.99);
+    }
+
+    /* Destaque especial para o botão de WhatsApp */
+    .link-card--highlight {
+      border-color: rgba(122, 82, 56, 0.35);
+      background: linear-gradient(90deg, #FFFFFF 0%, #FBF8F5 100%);
+    }
+
+    .link-card--highlight:hover {
+      border-color: var(--wood);
+    }
+
+    .link-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--sage-soft);
+      color: var(--sage);
+      transition: transform var(--transition);
+    }
+
+    .link-card--highlight .link-icon-box {
+      background-color: var(--wood);
+      color: var(--bg-linen);
+    }
+
+    .link-card:hover .link-icon-box {
+      transform: scale(1.04);
+    }
+
+    .link-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .link-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .link-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .badge-wood {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background-color: var(--wood-soft);
+      color: var(--wood);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .link-subtitle {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    .link-arrow {
+      flex-shrink: 0;
+      color: var(--sage);
+      opacity: 0.65;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .link-card:hover .link-arrow {
+      transform: translateX(3px);
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       5. MODAIS / GAVETAS INTERATIVAS (Catálogo e Entrega/Pagamento)
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(44, 38, 35, 0.45);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    @media (min-width: 600px) {
+      .modal-overlay {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      background-color: var(--bg-linen);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(28px);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (min-width: 600px) {
+      .modal-sheet {
+        border-radius: var(--radius-lg);
+        transform: translateY(16px) scale(0.98);
+      }
+    }
+
+    .modal-overlay.is-open .modal-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 22px 16px;
+      border-bottom: 1px solid var(--sage-border);
+      background-color: var(--bg-linen);
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 22px;
+      color: var(--ink);
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: var(--sage-soft);
+      color: var(--sage);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .modal-close:hover {
+      background-color: var(--sage);
+      color: var(--bg-linen);
+    }
+
+    .modal-body {
+      padding: 18px 22px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Cards de Fragrância no Catálogo */
+    .fragrance-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--sage-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .fragrance-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .fragrance-name {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 19px;
+      color: var(--ink);
+    }
+
+    .fragrance-tag {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--sage);
+      background-color: var(--sage-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .fragrance-desc {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* Seletor de tamanho 250ml / 500ml */
+    .size-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .size-option {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--sage-border);
+      background-color: var(--bg-linen);
+      transition: border-color var(--transition), background-color var(--transition);
+      text-align: left;
+    }
+
+    .size-option.is-selected {
+      border-color: var(--wood);
+      background-color: var(--wood-soft);
+    }
+
+    .size-option .size-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .size-option .size-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--wood);
+    }
+
+    .fragrance-cta {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--wood);
+      color: var(--bg-linen);
+      font-size: 14px;
+      font-weight: 700;
+      transition: background-color var(--transition), transform var(--transition);
+    }
+
+    .fragrance-cta:hover {
+      background-color: var(--wood-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Cards de Entrega e Pagamento */
+    .info-block {
+      background-color: var(--bg-card);
+      border: 1px solid var(--sage-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .info-block-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--sage-soft);
+      color: var(--sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .info-block h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .info-block p {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .price-highlight {
+      color: var(--wood);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       6. RODAPÉ MINIMALISTA
+       ========================================================================== */
+    .site-footer {
+      margin-top: 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 16px 0;
+      border-top: 1px solid rgba(79, 99, 84, 0.12);
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 14.5px;
+      color: var(--sage);
+      letter-spacing: 0.03em;
+    }
+
+    .footer-safety {
+      font-size: 12px;
+      color: var(--ink-muted);
+      opacity: 0.85;
+      max-width: 380px;
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       TOAST DE CONFIRMAÇÃO (Sem alert())
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: var(--ink);
+      color: var(--bg-linen);
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 200;
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Ajustes para telas muito pequenas */
+    @media (max-width: 400px) {
+      .featured-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .featured-visual {
+        width: 100%;
+        height: 84px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <!-- 1. BARRA SUPERIOR DISCRETA -->
+    <header class="top-bar">
+      <button type="button" class="share-btn" id="shareBtn" aria-label="Compartilhar link da página">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+        <span>Compartilhar</span>
+      </button>
+    </header>
+
+    <!-- 2. CABEÇALHO DO PERFIL -->
+    <section class="profile-header" aria-label="Perfil da marca Bruma">
+      <div class="avatar-ring">
+        <div class="avatar-inner">
+          <!-- Logotipo minimalista em SVG criado para a Bruma (#4F6354 e #F7F5F0) -->
+          <svg width="78" height="78" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Bruma">
+            <!-- Linhas delicadas de névoa/bruma -->
+            <path d="M22 36C32 30 42 30 50 36C58 42 68 42 78 36" stroke="#F7F5F0" stroke-width="1.6" stroke-linecap="round" opacity="0.85" />
+            <path d="M26 28C35 23 43 23 50 28C57 33 65 33 74 28" stroke="#F7F5F0" stroke-width="1.2" stroke-linecap="round" opacity="0.55" />
+            <path d="M28 70C36 65 44 65 50 70C56 75 64 75 72 70" stroke="#F7F5F0" stroke-width="1.2" stroke-linecap="round" opacity="0.6" />
+            <!-- Tipografia refinada -->
+            <text x="50" y="57" text-anchor="middle" fill="#F7F5F0" font-family="'Playfair Display', Georgia, serif" font-size="21" font-weight="600" letter-spacing="2.5">bruma</text>
+          </svg>
+        </div>
+      </div>
+
+      <h1 class="brand-title">Bruma</h1>
+      <p class="brand-bio">
+        Home sprays artesanais • Frescor e aconchego para sua casa e seu negócio • Campinas, SP
+      </p>
+
+      <!-- Ícones sociais minimalistas -->
+      <div class="social-row">
+        <a href="#" id="socialInstagram" class="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Bruma">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="#" id="socialWhatsapp" class="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da Bruma">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. CARD DE DESTAQUE EDITORIAL -->
+    <section class="featured-card" aria-label="Destaque Home Sprays Artesanais">
+      <div class="featured-top">
+        <div class="featured-copy">
+          <span class="featured-eyebrow">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"></path>
+            </svg>
+            Perfumaria Artesanal
+          </span>
+          <h2 class="featured-title">Home Sprays Artesanais</h2>
+          <p class="featured-desc">
+            Frascos PET de 250 ml e 500 ml com válvula spray fina, prontos para perfumar ambientes residenciais e comerciais.
+          </p>
+        </div>
+
+        <!-- Ilustração editorial minimalista dos frascos 250 ml e 500 ml -->
+        <div class="featured-visual" aria-hidden="true">
+          <svg width="74" height="86" viewBox="0 0 74 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Frasco 500 ml -->
+            <rect x="33" y="24" width="28" height="54" rx="6" fill="#4F6354" fill-opacity="0.14" stroke="#4F6354" stroke-width="1.6"/>
+            <rect x="38" y="39" width="18" height="24" rx="2" fill="#F7F5F0" stroke="#4F6354" stroke-width="1"/>
+            <line x1="42" y1="48" x2="52" y2="48" stroke="#4F6354" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="44" y1="53" x2="50" y2="53" stroke="#7A5238" stroke-width="1.2" stroke-linecap="round"/>
+            <rect x="43" y="16" width="8" height="8" rx="1.5" fill="#4F6354"/>
+            <path d="M43 16L36 12H52L49 16" stroke="#4F6354" stroke-width="1.5" stroke-linejoin="round"/>
+            <!-- Frasco 250 ml -->
+            <rect x="12" y="38" width="22" height="40" rx="5" fill="#F7F5F0" stroke="#4F6354" stroke-width="1.6"/>
+            <rect x="16" y="49" width="14" height="18" rx="2" fill="#E9EEEA" stroke="#4F6354" stroke-width="1"/>
+            <line x1="19" y1="57" x2="27" y2="57" stroke="#4F6354" stroke-width="1.2" stroke-linecap="round"/>
+            <rect x="19.5" y="31" width="7" height="7" rx="1.5" fill="#4F6354"/>
+            <path d="M19.5 31L14 28H27L25 31" stroke="#4F6354" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Preços em destaque na cor #7A5238 -->
+      <div class="price-pills">
+        <div class="price-pill">
+          <span class="vol">Frasco 250 ml</span>
+          <span class="val">R$ 24,99</span>
+        </div>
+        <div class="price-pill">
+          <span class="vol">Frasco 500 ml</span>
+          <span class="val">R$ 37,99</span>
+        </div>
+      </div>
+
+      <button type="button" class="cta-primary" id="openCatalogFromFeatured">
+        <span>Ver Catálogo de Fragrâncias</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+    </section>
+
+    <!-- 4. BOTÕES PRINCIPAIS DE LINK -->
+    <nav class="links-stack" aria-label="Links principais da Bruma">
+      <!-- Botão 1: Pedir pelo WhatsApp (Destaque #7A5238) -->
+      <a href="#" id="btnWhatsapp" class="link-card link-card--highlight" target="_blank" rel="noopener noreferrer">
+        <span class="link-icon-box" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+        </span>
+        <span class="link-content">
+          <span class="link-title-row">
+            <span class="link-title">Pedir pelo WhatsApp</span>
+            <span class="badge-wood">Pedido Rápido</span>
+          </span>
+          <span class="link-subtitle">Atendimento rápido e pedidos em Campinas</span>
+        </span>
+        <svg class="link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+
+      <!-- Botão 2: Instagram @bruma -->
+      <a href="#" id="btnInstagram" class="link-card" target="_blank" rel="noopener noreferrer">
+        <span class="link-icon-box" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </span>
+        <span class="link-content">
+          <span class="link-title" id="instagramHandleLabel">Instagram @bruma</span>
+          <span class="link-subtitle">Novidades, bastidores e dicas de perfumação</span>
+        </span>
+        <svg class="link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+
+      <!-- Botão 3: Conheça Nossas Fragrâncias -->
+      <button type="button" id="btnCatalog" class="link-card">
+        <span class="link-icon-box" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+          </svg>
+        </span>
+        <span class="link-content">
+          <span class="link-title">Conheça Nossas Fragrâncias</span>
+          <span class="link-subtitle">Bamboo, Lavanda e Flor de Cerejeira</span>
+        </span>
+        <svg class="link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+
+      <!-- Botão 4: Entrega e Pagamento -->
+      <button type="button" id="btnDelivery" class="link-card">
+        <span class="link-icon-box" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="3" width="15" height="13" rx="2"></rect>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+          </svg>
+        </span>
+        <span class="link-content">
+          <span class="link-title">Entrega e Pagamento</span>
+          <span class="link-subtitle">Taxa fixa em Campinas, retirada, Pix e cartão</span>
+        </span>
+        <svg class="link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- 6. RODAPÉ MINIMALISTA -->
+    <footer class="site-footer">
+      <p class="footer-brand">Bruma · Perfumaria Artesanal</p>
+      <p class="footer-safety">
+        Uso externo em ambientes e tecidos. Conservar em local fresco, ao abrigo da luz, e manter fora do alcance de crianças e pets.
+      </p>
+    </footer>
+  </main>
+
+  <!-- 5A. MODAL / GAVETA: CATÁLOGO DE FRAGRÂNCIAS -->
+  <div class="modal-overlay" id="catalogModal" role="dialog" aria-modal="true" aria-labelledby="catalogModalTitle" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title" id="catalogModalTitle">Nossas Fragrâncias</h3>
+        <button type="button" class="modal-close" data-close-modal="catalogModal" aria-label="Fechar catálogo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="fragranceList">
+        <!-- Renderizado dinamicamente via JS para manter os preços e links do WhatsApp sincronizados -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 5B. MODAL / GAVETA: ENTREGA E PAGAMENTO -->
+  <div class="modal-overlay" id="deliveryModal" role="dialog" aria-modal="true" aria-labelledby="deliveryModalTitle" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title" id="deliveryModalTitle">Entrega e Pagamento</h3>
+        <button type="button" class="modal-close" data-close-modal="deliveryModal" aria-label="Fechar informações">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="info-block">
+          <div class="info-block-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <div>
+            <h4>Entrega em Campinas ou Retirada</h4>
+            <p>
+              Entregamos em Campinas com taxa fixa de <span class="price-highlight">R$ 9,90</span>. Se preferir, também oferecemos opção de retirada combinada diretamente pelo WhatsApp.
+            </p>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <div class="info-block-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+              <line x1="2" y1="10" x2="22" y2="10"></line>
+            </svg>
+          </div>
+          <div>
+            <h4>Formas de Pagamento</h4>
+            <p>
+              Aceitamos <strong>Pix, cartão de crédito/débito e dinheiro</strong>. Em compras acima de <span class="price-highlight">R$ 99,90</span>, parcelamos em até <strong>2x sem juros</strong> no cartão.
+            </p>
+          </div>
+        </div>
+
+        <a href="#" id="deliveryWhatsappBtn" class="cta-primary" target="_blank" rel="noopener noreferrer">
+          <span>Combinar Pedido no WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DE FEEDBACK -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastMessage">Link copiado!</span>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       CONFIGURAÇÃO RÁPIDA — EDITE AQUI OS DADOS DA SUA MARCA
+       ========================================================================== */
+    const CONFIG = {
+      brandName: "Bruma",
+      instagramHandle: "@bruma",
+      instagramUrl: "https://instagram.com/SEU_USUARIO",
+      whatsappNumber: "5519999999999", // Formato: DDI (55) + DDD (19) + Número sem espaços
+      defaultWhatsappMessage: "Olá! Vim pelo link da Bruma e gostaria de fazer um pedido de Home Spray.",
+      sizes: [
+        { id: "250ml", label: "Frasco PET 250 ml", price: "R$ 24,99" },
+        { id: "500ml", label: "Frasco PET 500 ml", price: "R$ 37,99" }
+      ],
+      fragrances: [
+        {
+          id: "bamboo",
+          name: "Bamboo",
+          tag: "Fresco & Revigorante",
+          description: "Notas verdes limpas e arejadas que trazem sensação imediata de casa organizada, leveza e bem-estar."
+        },
+        {
+          id: "lavanda",
+          name: "Lavanda",
+          tag: "Calmo & Acolhedor",
+          description: "Aroma clássico e sereno que convida ao descanso. Ideal para quartos, roupas de cama e ambientes de relaxamento."
+        },
+        {
+          id: "flor-de-cerejeira",
+          name: "Flor de Cerejeira",
+          tag: "Floral Suave & Delicado",
+          description: "Perfumação envolvente e equilibrada, com toque floral sutil que acolhe visitas em salas, clínicas e escritórios."
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       FUNÇÕES AUXILIARES
+       ========================================================================== */
+    function buildWhatsappUrl(message) {
+      const encoded = encodeURIComponent(message);
+      return `https://wa.me/${CONFIG.whatsappNumber}?text=${encoded}`;
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toastMessage");
+      toastMsg.textContent = message;
+      toast.classList.add("is-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("is-visible");
+      }, 2600);
+    }
+
+    /* ==========================================================================
+       INICIALIZAÇÃO DOS LINKS PRINCIPAIS
+       ========================================================================== */
+    function initLinks() {
+      const igLinks = [document.getElementById("socialInstagram"), document.getElementById("btnInstagram")];
+      igLinks.forEach((el) => {
+        if (el) el.href = CONFIG.instagramUrl;
+      });
+
+      const igLabel = document.getElementById("instagramHandleLabel");
+      if (igLabel) igLabel.textContent = `Instagram ${CONFIG.instagramHandle}`;
+
+      const defaultWaUrl = buildWhatsappUrl(CONFIG.defaultWhatsappMessage);
+      const waLinks = [
+        document.getElementById("socialWhatsapp"),
+        document.getElementById("btnWhatsapp"),
+        document.getElementById("deliveryWhatsappBtn")
+      ];
+      waLinks.forEach((el) => {
+        if (el) el.href = defaultWaUrl;
+      });
+    }
+
+    /* ==========================================================================
+       RENDERIZAÇÃO DO CATÁLOGO INTERATIVO DE FRAGRÂNCIAS
+       ========================================================================== */
+    function renderFragranceCatalog() {
+      const container = document.getElementById("fragranceList");
+      if (!container) return;
+
+      container.innerHTML = "";
+
+      CONFIG.fragrances.forEach((item) => {
+        let selectedSize = CONFIG.sizes[0]; // Padrão: 250 ml
+
+        const card = document.createElement("article");
+        card.className = "fragrance-card";
+
+        const sizeButtonsHtml = CONFIG.sizes.map((size, idx) => `
+          <button type="button" class="size-option ${idx === 0 ? "is-selected" : ""}" data-size-id="${size.id}">
+            <span class="size-label">${size.label}</span>
+            <span class="size-price">${size.price}</span>
+          </button>
+        `).join("");
+
+        card.innerHTML = `
+          <div class="fragrance-head">
+            <h4 class="fragrance-name">${item.name}</h4>
+            <span class="fragrance-tag">${item.tag}</span>
+          </div>
+          <p class="fragrance-desc">${item.description}</p>
+          <div class="size-selector" role="group" aria-label="Escolha o tamanho para ${item.name}">
+            ${sizeButtonsHtml}
+          </div>
+          <a href="#" class="fragrance-cta" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>Pedir no WhatsApp</span>
+          </a>
+        `;
+
+        const ctaLink = card.querySelector(".fragrance-cta");
+        const updateCtaHref = () => {
+          const msg = `Olá! Gostaria de pedir o Home Spray ${CONFIG.brandName} de ${item.name} (${selectedSize.label} — ${selectedSize.price}).`;
+          ctaLink.href = buildWhatsappUrl(msg);
+        };
+
+        updateCtaHref();
+
+        const sizeBtns = card.querySelectorAll(".size-option");
+        sizeBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            sizeBtns.forEach((b) => b.classList.remove("is-selected"));
+            btn.classList.add("is-selected");
+            const chosen = CONFIG.sizes.find((s) => s.id === btn.dataset.sizeId);
+            if (chosen) {
+              selectedSize = chosen;
+              updateCtaHref();
+            }
+          });
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    /* ==========================================================================
+       CONTROLE DOS MODAIS
+       ========================================================================== */
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    function initModals() {
+      document.getElementById("openCatalogFromFeatured")?.addEventListener("click", () => openModal("catalogModal"));
+      document.getElementById("btnCatalog")?.addEventListener("click", () => openModal("catalogModal"));
+      document.getElementById("btnDelivery")?.addEventListener("click", () => openModal("deliveryModal"));
+
+      document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+        btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+      });
+
+      document.querySelectorAll(".modal-overlay").forEach((overlay) => {
+        overlay.addEventListener("click", (e) => {
+          if (e.target === overlay) closeModal(overlay.id);
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          document.querySelectorAll(".modal-overlay.is-open").forEach((m) => closeModal(m.id));
+        }
+      });
+    }
+
+    /* ==========================================================================
+       COMPARTILHAR LINK (Com fallback seguro para iFrame)
+       ========================================================================== */
+    function initShare() {
+      const shareBtn = document.getElementById("shareBtn");
+      if (!shareBtn) return;
+
+      shareBtn.addEventListener("click", () => {
+        const urlToCopy = window.location.href;
+        try {
+          const tempInput = document.createElement("input");
+          tempInput.value = urlToCopy;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          tempInput.setSelectionRange(0, 99999);
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
+          showToast("Link copiado para a área de transferência!");
+        } catch (err) {
+          showToast("Copie o endereço na barra do navegador.");
+        }
+      });
+    }
+
+    /* ==========================================================================
+       START
+       ========================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      initLinks();
+      renderFragranceCatalog();
+      initModals();
+      initShare();
+    });
+  </script>
+</body>
+</html>
