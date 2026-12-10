@@ -57,6 +57,7 @@
     }
 
     body {
+      position: relative;
       background-color: var(--bg-linen);
       color: var(--ink);
       font-family: var(--font-sans);
@@ -87,10 +88,10 @@
     }
 
     /* ==========================================================================
-       FLORES DECORATIVAS DE FUNDO (Laterais esquerda e direita)
+       FLORES ORNAMENTAIS DE FUNDO (Composição assimétrica em toda a página)
        ========================================================================== */
     .bg-florals {
-      position: fixed;
+      position: absolute;
       inset: 0;
       pointer-events: none;
       user-select: none;
@@ -100,21 +101,81 @@
 
     .bg-floral {
       position: absolute;
-      bottom: -10px;
-      width: clamp(230px, 28vw, 430px);
       height: auto;
-      opacity: 0.72;
-      filter: drop-shadow(0 10px 24px rgba(44, 38, 35, 0.06));
-      transition: opacity 0.3s ease, width 0.3s ease;
+      filter: drop-shadow(0 12px 26px rgba(44, 38, 35, 0.06));
+      transition: opacity 0.35s ease, width 0.35s ease;
     }
 
-    .bg-floral--left {
-      left: -24px;
+    /* Topo esquerdo: cascata protagonista descendo em diagonal */
+    .bg-floral--tl {
+      top: -68px;
+      left: -58px;
+      width: clamp(230px, 31vw, 450px);
+      transform: rotate(138deg);
+      opacity: 0.78;
     }
 
-    .bg-floral--right {
-      right: -24px;
-      transform: scaleX(-1);
+    /* Topo direito: detalhe mais delicado e recuado para quebrar simetria */
+    .bg-floral--tr {
+      top: 12px;
+      right: -76px;
+      width: clamp(185px, 23vw, 330px);
+      transform: scaleX(-1) rotate(112deg);
+      opacity: 0.56;
+    }
+
+    /* Topo superior direito: toque botânico suave no alto da página */
+    .bg-floral--top-accent {
+      top: -118px;
+      right: 11%;
+      width: clamp(145px, 17vw, 245px);
+      transform: rotate(170deg);
+      opacity: 0.34;
+    }
+
+    /* Meio esquerdo: ramo secundário entrando lateralmente (mais baixo que o direito) */
+    .bg-floral--ml {
+      top: 41%;
+      left: -82px;
+      width: clamp(190px, 24vw, 355px);
+      transform: rotate(74deg);
+      opacity: 0.54;
+    }
+
+    /* Meio direito: arranjo farto em altura desalinhada em relação à esquerda */
+    .bg-floral--mr {
+      top: 30%;
+      right: -66px;
+      width: clamp(235px, 30vw, 435px);
+      transform: scaleX(-1) rotate(78deg);
+      opacity: 0.76;
+    }
+
+    /* Base esquerda: buquê principal erguendo-se da borda inferior */
+    .bg-floral--bl {
+      bottom: -24px;
+      left: -34px;
+      width: clamp(230px, 29vw, 435px);
+      transform: rotate(14deg);
+      opacity: 0.80;
+    }
+
+    /* Base direita: arranjo complementar mais inclinado e compacto */
+    .bg-floral--br {
+      bottom: -36px;
+      right: -46px;
+      width: clamp(195px, 25vw, 365px);
+      transform: scaleX(-1) rotate(28deg);
+      opacity: 0.65;
+    }
+
+    /* Toque inferior suave próximo ao rodapé (assimetria sutil à esquerda) */
+    .bg-floral--bottom-accent {
+      bottom: -95px;
+      left: 14%;
+      width: clamp(150px, 18vw, 250px);
+      transform: scaleX(-1) rotate(-18deg);
+      opacity: 0.28;
     }
 
     /* ==========================================================================
@@ -796,31 +857,106 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Ajustes responsivos para as flores decorativas de fundo */
+    /* Ajustes responsivos para a composição floral ornamental */
     @media (max-width: 1024px) {
-      .bg-floral {
-        width: clamp(180px, 28vw, 290px);
-        opacity: 0.42;
+      .bg-floral--tl {
+        top: -54px;
+        left: -68px;
+        width: clamp(185px, 30vw, 310px);
+        opacity: 0.48;
       }
-      .bg-floral--left {
-        left: -38px;
+      .bg-floral--tr {
+        top: 26px;
+        right: -74px;
+        width: clamp(150px, 23vw, 240px);
+        opacity: 0.36;
       }
-      .bg-floral--right {
-        right: -38px;
+      .bg-floral--top-accent {
+        top: -105px;
+        right: 8%;
+        width: clamp(120px, 16vw, 185px);
+        opacity: 0.24;
+      }
+      .bg-floral--ml {
+        top: 42%;
+        left: -82px;
+        width: clamp(155px, 24vw, 255px);
+        opacity: 0.34;
+      }
+      .bg-floral--mr {
+        top: 31%;
+        right: -72px;
+        width: clamp(185px, 29vw, 300px);
+        opacity: 0.46;
+      }
+      .bg-floral--bl {
+        bottom: -22px;
+        left: -52px;
+        width: clamp(180px, 28vw, 295px);
+        opacity: 0.48;
+      }
+      .bg-floral--br {
+        bottom: -30px;
+        right: -56px;
+        width: clamp(155px, 24vw, 250px);
+        opacity: 0.38;
+      }
+      .bg-floral--bottom-accent {
+        bottom: -84px;
+        left: 10%;
+        width: clamp(120px, 17vw, 185px);
+        opacity: 0.22;
       }
     }
 
     @media (max-width: 640px) {
-      .bg-floral {
-        width: clamp(145px, 42vw, 200px);
-        bottom: -8px;
+      .bg-floral--tl {
+        top: -42px;
+        left: -64px;
+        width: clamp(150px, 44vw, 210px);
+        opacity: 0.34;
+      }
+      .bg-floral--tr {
+        top: 46px;
+        right: -74px;
+        width: clamp(130px, 36vw, 175px);
+        opacity: 0.26;
+      }
+      .bg-floral--top-accent {
+        top: -86px;
+        right: 12%;
+        width: clamp(110px, 30vw, 145px);
+        opacity: 0.20;
+      }
+      .bg-floral--ml {
+        top: 44%;
+        left: -76px;
+        width: clamp(135px, 38vw, 185px);
+        opacity: 0.26;
+      }
+      .bg-floral--mr {
+        top: 33%;
+        right: -70px;
+        width: clamp(150px, 43vw, 205px);
+        opacity: 0.32;
+      }
+      .bg-floral--bl {
+        bottom: -22px;
+        left: -62px;
+        width: clamp(150px, 42vw, 200px);
         opacity: 0.28;
       }
-      .bg-floral--left {
-        left: -42px;
+      .bg-floral--br {
+        bottom: -28px;
+        right: -66px;
+        width: clamp(135px, 37vw, 175px);
+        opacity: 0.24;
       }
-      .bg-floral--right {
-        right: -42px;
+      .bg-floral--bottom-accent {
+        bottom: -92px;
+        left: 16%;
+        width: clamp(105px, 28vw, 145px);
+        opacity: 0.14;
       }
     }
 
@@ -838,10 +974,16 @@
   </style>
 </head>
 <body>
-  <!-- Flores decorativas no fundo (laterais esquerda e direita) -->
+  <!-- Flores ornamentais no fundo (composição assimétrica em toda a página) -->
   <div class="bg-florals" aria-hidden="true">
-    <img src="assets/flores-fundo.png" alt="" class="bg-floral bg-floral--left" />
-    <img src="assets/flores-fundo.png" alt="" class="bg-floral bg-floral--right" />
+    <img src="assets/flores-fundo.png" alt="" class="bg-floral bg-floral--tl" />
+    <img src="assets/flores-fundo.png" alt="" class="bg-floral bg-floral--tr" />
+    <img src="assets/flores-fundo.png" alt="" class="bg-floral bg-floral--top-accent" />
+    <img src="assets/flores-fundo.png" alt="" class="bg-floral bg-floral--ml" />
+    <img src="assets/flores-fundo.png" alt="" class="bg-floral bg-floral--mr" />
+    <img src="assets/flores-fundo.png" alt="" class="bg-floral bg-floral--bl" />
+    <img src="assets/flores-fundo.png" alt="" class="bg-floral bg-floral--br" />
+    <img src="assets/flores-fundo.png" alt="" class="bg-floral bg-floral--bottom-accent" />
   </div>
 
   <main class="page-shell">
