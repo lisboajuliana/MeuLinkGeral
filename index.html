@@ -87,9 +87,42 @@
     }
 
     /* ==========================================================================
+       FLORES DECORATIVAS DE FUNDO (Laterais esquerda e direita)
+       ========================================================================== */
+    .bg-florals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-floral {
+      position: absolute;
+      bottom: -10px;
+      width: clamp(230px, 28vw, 430px);
+      height: auto;
+      opacity: 0.72;
+      filter: drop-shadow(0 10px 24px rgba(44, 38, 35, 0.06));
+      transition: opacity 0.3s ease, width 0.3s ease;
+    }
+
+    .bg-floral--left {
+      left: -24px;
+    }
+
+    .bg-floral--right {
+      right: -24px;
+      transform: scaleX(-1);
+    }
+
+    /* ==========================================================================
        CONTAINER PRINCIPAL (Mobile-first, max-width 580px)
        ========================================================================== */
     .page-shell {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 580px;
       display: flex;
@@ -763,6 +796,34 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* Ajustes responsivos para as flores decorativas de fundo */
+    @media (max-width: 1024px) {
+      .bg-floral {
+        width: clamp(180px, 28vw, 290px);
+        opacity: 0.42;
+      }
+      .bg-floral--left {
+        left: -38px;
+      }
+      .bg-floral--right {
+        right: -38px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .bg-floral {
+        width: clamp(145px, 42vw, 200px);
+        bottom: -8px;
+        opacity: 0.28;
+      }
+      .bg-floral--left {
+        left: -42px;
+      }
+      .bg-floral--right {
+        right: -42px;
+      }
+    }
+
     /* Ajustes para telas muito pequenas */
     @media (max-width: 400px) {
       .featured-top {
@@ -777,6 +838,12 @@
   </style>
 </head>
 <body>
+  <!-- Flores decorativas no fundo (laterais esquerda e direita) -->
+  <div class="bg-florals" aria-hidden="true">
+    <img src="assets/flores-fundo.png" alt="" class="bg-floral bg-floral--left" />
+    <img src="assets/flores-fundo.png" alt="" class="bg-floral bg-floral--right" />
+  </div>
+
   <main class="page-shell">
     <!-- 1. BARRA SUPERIOR DISCRETA -->
     <header class="top-bar">
